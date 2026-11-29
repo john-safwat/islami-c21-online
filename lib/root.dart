@@ -87,67 +87,70 @@ class _RootState extends State<Root> {
           ],
         ),
       ),
-      bottomNavigationBar: AnimatedContainer(
-        duration: Duration(seconds: 5),
-        height: 80,
-        width: double.infinity,
-        decoration: BoxDecoration(color: AppColors.gold),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 32.0, vertical: 7),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              widget.curruntIndex == 0
-                  ? ActiveIconCase(
-                      iconImg: Assets.assetsImagesIconsBottomNavBavQuran,
-                      iconTxt: 'Quran',
-                    )
-                  : UnActiveIconCase(
-                      iconImg: Assets.assetsImagesIconsBottomNavBavQuran,
-                      curruntIndex: 0,
-                      onTap: _selectPage,
-                    ),
-              widget.curruntIndex == 1
-                  ? ActiveIconCase(
-                      iconImg: Assets.assetsImagesIconsBottomNavBavHadith,
-                      iconTxt: 'Hadith',
-                    )
-                  : UnActiveIconCase(
-                      iconImg: Assets.assetsImagesIconsBottomNavBavHadith,
-                      curruntIndex: 1,
-                      onTap: _selectPage,
-                    ),
-              widget.curruntIndex == 2
-                  ? ActiveIconCase(
-                      iconImg: Assets.assetsImagesIconsBottomNavBavNecklace,
-                      iconTxt: 'Sebha',
-                    )
-                  : UnActiveIconCase(
-                      iconImg: Assets.assetsImagesIconsBottomNavBavNecklace,
-                      curruntIndex: 2,
-                      onTap: _selectPage,
-                    ),
-              widget.curruntIndex == 3
-                  ? ActiveIconCase(
-                      iconImg: Assets.assetsImagesIconsBottomNavBavRadio,
-                      iconTxt: 'Radio',
-                    )
-                  : UnActiveIconCase(
-                      iconImg: Assets.assetsImagesIconsBottomNavBavRadio,
-                      curruntIndex: 3,
-                      onTap: _selectPage,
-                    ),
-              widget.curruntIndex == 4
-                  ? ActiveIconCase(
-                      iconImg: Assets.assetsImagesIconsBottomNavBavTime,
-                      iconTxt: 'Azkar',
-                    )
-                  : UnActiveIconCase(
-                      iconImg: Assets.assetsImagesIconsBottomNavBavTime,
-                      curruntIndex: 4,
-                      onTap: _selectPage,
-                    ),
-            ],
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.only(bottom: 45.0),
+        child: AnimatedContainer(
+          duration: Duration(seconds: 5),
+          height: 80,
+          width: double.infinity,
+          decoration: BoxDecoration(color: AppColors.gold),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 32.0, vertical: 7),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                widget.curruntIndex == 0
+                    ? ActiveIconCase(
+                        iconImg: Assets.assetsImagesIconsBottomNavBavQuran,
+                        iconTxt: 'Quran',
+                      )
+                    : UnActiveIconCase(
+                        iconImg: Assets.assetsImagesIconsBottomNavBavQuran,
+                        curruntIndex: 0,
+                        onTap: _selectPage,
+                      ),
+                widget.curruntIndex == 1
+                    ? ActiveIconCase(
+                        iconImg: Assets.assetsImagesIconsBottomNavBavHadith,
+                        iconTxt: 'Hadith',
+                      )
+                    : UnActiveIconCase(
+                        iconImg: Assets.assetsImagesIconsBottomNavBavHadith,
+                        curruntIndex: 1,
+                        onTap: _selectPage,
+                      ),
+                widget.curruntIndex == 2
+                    ? ActiveIconCase(
+                        iconImg: Assets.assetsImagesIconsBottomNavBavNecklace,
+                        iconTxt: 'Sebha',
+                      )
+                    : UnActiveIconCase(
+                        iconImg: Assets.assetsImagesIconsBottomNavBavNecklace,
+                        curruntIndex: 2,
+                        onTap: _selectPage,
+                      ),
+                widget.curruntIndex == 3
+                    ? ActiveIconCase(
+                        iconImg: Assets.assetsImagesIconsBottomNavBavRadio,
+                        iconTxt: 'Radio',
+                      )
+                    : UnActiveIconCase(
+                        iconImg: Assets.assetsImagesIconsBottomNavBavRadio,
+                        curruntIndex: 3,
+                        onTap: _selectPage,
+                      ),
+                widget.curruntIndex == 4
+                    ? ActiveIconCase(
+                        iconImg: Assets.assetsImagesIconsBottomNavBavTime,
+                        iconTxt: 'Azkar',
+                      )
+                    : UnActiveIconCase(
+                        iconImg: Assets.assetsImagesIconsBottomNavBavTime,
+                        curruntIndex: 4,
+                        onTap: _selectPage,
+                      ),
+              ],
+            ),
           ),
         ),
       ),

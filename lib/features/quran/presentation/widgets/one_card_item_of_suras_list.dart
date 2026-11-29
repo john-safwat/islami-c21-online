@@ -23,13 +23,13 @@ class OneCardItemOfSurasList extends StatelessWidget {
         );
       },
       child: SizedBox(
-        height: 63,
+        height: MediaQuery.of(context).size.height * 0.1,
         child: Row(
           children: [
             Stack(
               alignment: .center,
               children: [
-                Image.asset(Assets.assetsImagesSouraVectorSora),
+                Image.asset(Assets.assetsImagesSouraVectorSora , height: 50,),
                 Text(
                   '${suraModel.suraId + 1}',
                   style: AppStyles.semiBold16
@@ -40,22 +40,23 @@ class OneCardItemOfSurasList extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.all(5.0),
               child: Column(
+                mainAxisAlignment: .center,
                 crossAxisAlignment: .start,
                 children: [
                   Text(
                     suraModel.suraEnName,
-                    style: AppStyles.semiBold20.copyWith(
+                    style: AppStyles.semiBold16.copyWith(
                       color: AppColors.white,
                     )
                   ),
                   Text(
                     '${suraModel.suraversesNum} Verses',
-                    style: AppStyles.semiBold16
+                    style: AppStyles.semiBold12
                   ),
                 ],
               ),
             ),
-            Spacer(),
+            Expanded(child: SizedBox()),
             Text(
               suraModel.suraArName,
               style: AppStyles.semiBold20.copyWith(color: AppColors.white)

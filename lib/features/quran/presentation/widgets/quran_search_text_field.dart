@@ -28,14 +28,12 @@ class QuranSearchTextField extends StatelessWidget {
           borderRadius: BorderRadius.all(Radius.circular(12)),
           borderSide: BorderSide(color: AppColors.gold, width: 1.8),
         ),
-        prefixIcon: FittedBox(
-          fit: .scaleDown,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20.0),
-            child: SvgPicture.asset(
-              Assets.assetsImagesIconsBottomNavBavQuran,
-              color: AppColors.gold,
-            ),
+        prefixIcon: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20.0),
+          child: SvgPicture.asset(
+            Assets.assetsImagesIconsBottomNavBavQuran,
+            color: AppColors.gold,
+            height: 30,
           ),
         ),
         hintText: 'Sura Name',

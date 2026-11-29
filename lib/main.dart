@@ -20,7 +20,7 @@ class IslamiApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: '',
+      title: 'Islami App',
       debugShowCheckedModeBanner: false,
       theme: ThemeData.dark().copyWith(
         scaffoldBackgroundColor: AppColors.black,
@@ -42,7 +42,7 @@ class IslamiApp extends StatelessWidget {
         AppRoutes.hadith: (context) => HadithPageView(),
         AppRoutes.hadithDetails: (context) => HadithDetailsPageView(),
       },
-      home: Root(),
+      home: SplashPageView(),
     );
   }
 }
