@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:islami_c21_online/core/theme/app_colors.dart';
 import 'package:islami_c21_online/ui/home/tabs/hadeth_tab.dart';
 import 'package:islami_c21_online/ui/home/tabs/quran_tab.dart';
+import 'package:islami_c21_online/ui/home/tabs/sebha_tab.dart';
 import 'package:islami_c21_online/ui/home/widgets/base_tab.dart';
+
+import '../../core/theme/assets_app.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -13,26 +16,11 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   List<Widget> tabs = [
-    BaseTab(
-      image: "assets/images/quran_bg.png",
-      child: QuranTab(),
-    ),
-    BaseTab(
-      image: "assets/images/hadeth_bg.png",
-      child: HadethTab(),
-    ),
-    BaseTab(
-      image: "assets/images/ssebha_bg.png",
-      child: Placeholder(),
-    ),
-    BaseTab(
-      image: "assets/images/radio_bg.png",
-      child: Placeholder(),
-    ),
-    BaseTab(
-      image: "assets/images/time_bg.png",
-      child: Placeholder(),
-    )
+    BaseTab(image: "assets/images/quran_bg.png", child: QuranTab()),
+    BaseTab(image: "assets/images/hadeth_bg.png", child: HadethTab()),
+    BaseTab(image: AppAssets.sebhaBackground, child: SebhaTab()),
+    BaseTab(image: "assets/images/radio_bg.png", child: Placeholder()),
+    BaseTab(image: "assets/images/time_bg.png", child: Placeholder()),
   ];
 
   int index = 0;
@@ -98,12 +86,12 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _bottomNavigationBarWidget(String path, bool isSelected) {
     return AnimatedContainer(
       duration: Duration(milliseconds: 800),
-      padding: EdgeInsets.symmetric(vertical: 8 , horizontal: 16),
+      padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
       decoration: BoxDecoration(
-        color: isSelected? AppColors.black.withAlpha(70):Colors.transparent,
-        borderRadius: BorderRadius.circular(100)
+        color: isSelected ? AppColors.black.withAlpha(70) : Colors.transparent,
+        borderRadius: BorderRadius.circular(100),
       ),
-        child: ImageIcon(AssetImage(path))
+      child: ImageIcon(AssetImage(path)),
     );
   }
 }
