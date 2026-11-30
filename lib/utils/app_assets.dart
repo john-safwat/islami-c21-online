@@ -346,6 +346,14 @@ class Assets {
   /// assets/images/sebha/sebha_bg.png
   static const String assetsImagesSebhaSebhaBg = "assets/images/sebha/sebha_bg.png";
 
+  /// Assets for assetsImagesSebhaSebhaBody
+  /// assets/images/sebha/sebha_body.png
+  static const String assetsImagesSebhaSebhaBody = "assets/images/sebha/sebha_body.png";
+
+  /// Assets for assetsImagesSebhaSebhaHead
+  /// assets/images/sebha/sebha_head.png
+  static const String assetsImagesSebhaSebhaHead = "assets/images/sebha/sebha_head.png";
+
   /// Assets for assetsImagesSouraAudioMuted
   /// assets/images/soura_audio/muted.png
   static const String assetsImagesSouraAudioMuted = "assets/images/soura_audio/muted.png";

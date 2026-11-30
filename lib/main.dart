@@ -42,7 +42,7 @@ class IslamiApp extends StatelessWidget {
         AppRoutes.hadith: (context) => HadithPageView(),
         AppRoutes.hadithDetails: (context) => HadithDetailsPageView(),
       },
-      home: SplashPageView(),
+      home: Root(),
     );
   }
 }
