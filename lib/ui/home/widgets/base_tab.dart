@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class BaseTab extends StatelessWidget {
   final String image;
@@ -23,7 +23,7 @@ class BaseTab extends StatelessWidget {
               width: MediaQuery.of(context).size.width * 0.6,
             ),
           ),
-          Expanded(child: child)
+          Expanded(child: child),
         ],
       ),
     );

@@ -1,22 +1,25 @@
 import 'package:animate_do/animate_do.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:islami_c21_online/core/routes/app_routes.dart';
 import 'package:islami_c21_online/core/theme/app_colors.dart';
 
 class SplashScreen extends StatefulWidget {
-  const SplashScreen({super.key});
+  const SplashScreen({super.key, required this.onBoardingSeen});
+
+  final bool onBoardingSeen;
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-
   @override
   void initState() {
     super.initState();
     Future.delayed(Duration(seconds: 3), () {
-      Navigator.pushReplacementNamed(context, AppRoutes.home);
+      widget.onBoardingSeen
+          ? Navigator.pushReplacementNamed(context, AppRoutes.home)
+          : Navigator.pushReplacementNamed(context, AppRoutes.onBoarding);
     });
   }
 
@@ -42,8 +45,9 @@ class _SplashScreenState extends State<SplashScreen> {
             left: 0,
             top: size.height * 0.05,
             child: ZoomIn(
-                duration: Duration(milliseconds: 800),
-                child: Image.asset("assets/images/Mosque-01 1.png")),
+              duration: Duration(milliseconds: 800),
+              child: Image.asset("assets/images/Mosque-01 1.png"),
+            ),
           ),
           Positioned(
             right: 0,
@@ -66,8 +70,9 @@ class _SplashScreenState extends State<SplashScreen> {
             right: size.width * 0.05,
             top: 0,
             child: SlideInDown(
-                duration: Duration(milliseconds: 800),
-                child: Image.asset("assets/images/Glow.png")),
+              duration: Duration(milliseconds: 800),
+              child: Image.asset("assets/images/Glow.png"),
+            ),
           ),
           Positioned(
             right: 0,

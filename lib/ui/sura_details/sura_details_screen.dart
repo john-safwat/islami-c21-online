@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:islami_c21_online/core/theme/app_colors.dart';
 import 'package:islami_c21_online/core/theme/app_fonts.dart';
@@ -82,7 +82,6 @@ class _SuraDetailsScreenState extends State<SuraDetailsScreen> {
       content += "[${i + 1}] ${verses[i]} ";
     }
     this.content = content;
-    print(content);
     setState(() {});
   }
 }

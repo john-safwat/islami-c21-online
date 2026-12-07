@@ -1,5 +1,5 @@
 import 'package:carousel_slider_plus/carousel_slider_plus.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:islami_c21_online/core/routes/app_routes.dart';
 import 'package:islami_c21_online/core/theme/app_colors.dart';
@@ -60,8 +60,12 @@ class _HadethTabState extends State<HadethTab> {
 
   Widget _hadethCard(Hadeth hadeth) {
     return InkWell(
-      onTap: (){
-        Navigator.pushNamed(context, AppRoutes.hadethDetails, arguments: hadeth);
+      onTap: () {
+        Navigator.pushNamed(
+          context,
+          AppRoutes.hadethDetails,
+          arguments: hadeth,
+        );
       },
       child: Container(
         height: double.infinity,
