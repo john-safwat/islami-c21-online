@@ -20,10 +20,12 @@ class BaseTab extends StatelessWidget {
             bottom: false,
             child: Image.asset(
               "assets/images/img_header.png",
-              width: MediaQuery.of(context).size.width * 0.6,
+              width: MediaQuery.sizeOf(context).width * 0.6,
+              height: MediaQuery.sizeOf(context).height * 0.16,
+              fit: BoxFit.contain,
             ),
           ),
-          Expanded(child: child)
+          Expanded(child: child),
         ],
       ),
     );

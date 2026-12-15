@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:islami_c21_online/core/routes/app_routes.dart';
 import 'package:islami_c21_online/core/theme/app_colors.dart';
 import 'package:islami_c21_online/ui/home/tabs/hadeth_tab.dart';
 import 'package:islami_c21_online/ui/home/tabs/quran_tab.dart';
+import 'package:islami_c21_online/ui/home/tabs/sebha_tab.dart';
 import 'package:islami_c21_online/ui/home/widgets/base_tab.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -12,27 +14,12 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  List<Widget> tabs = [
-    BaseTab(
-      image: "assets/images/quran_bg.png",
-      child: QuranTab(),
-    ),
-    BaseTab(
-      image: "assets/images/hadeth_bg.png",
-      child: HadethTab(),
-    ),
-    BaseTab(
-      image: "assets/images/ssebha_bg.png",
-      child: Placeholder(),
-    ),
-    BaseTab(
-      image: "assets/images/radio_bg.png",
-      child: Placeholder(),
-    ),
-    BaseTab(
-      image: "assets/images/time_bg.png",
-      child: Placeholder(),
-    )
+  final List<Widget> tabs = const [
+    BaseTab(image: "assets/images/quran_bg.png", child: QuranTab()),
+    BaseTab(image: "assets/images/hadeth_bg.png", child: HadethTab()),
+    BaseTab(image: "assets/images/ssebha_bg.png", child: SebhaTab()),
+    BaseTab(image: "assets/images/radio_bg.png", child: Placeholder()),
+    BaseTab(image: "assets/images/time_bg.png", child: Placeholder()),
   ];
 
   int index = 0;
@@ -41,7 +28,25 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.black,
-      body: tabs[index],
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          tabs[index],
+          if (index == 2)
+            PositionedDirectional(
+              end: 8,
+              top: 0,
+              child: SafeArea(
+                child: IconButton(
+                  tooltip: 'Replay introduction',
+                  icon: const Icon(Icons.help_outline, color: AppColors.gold),
+                  onPressed: () =>
+                      Navigator.pushNamed(context, AppRoutes.onboarding),
+                ),
+              ),
+            ),
+        ],
+      ),
       bottomNavigationBar: BottomNavigationBar(
         items: [
           BottomNavigationBarItem(
@@ -82,8 +87,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
         currentIndex: index,
         onTap: (newIndex) {
-          index = newIndex;
-          setState(() {});
+          if (index != newIndex) setState(() => index = newIndex);
         },
         backgroundColor: AppColors.gold,
         selectedItemColor: AppColors.white,
@@ -98,12 +102,12 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _bottomNavigationBarWidget(String path, bool isSelected) {
     return AnimatedContainer(
       duration: Duration(milliseconds: 800),
-      padding: EdgeInsets.symmetric(vertical: 8 , horizontal: 16),
+      padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
       decoration: BoxDecoration(
-        color: isSelected? AppColors.black.withAlpha(70):Colors.transparent,
-        borderRadius: BorderRadius.circular(100)
+        color: isSelected ? AppColors.black.withAlpha(70) : Colors.transparent,
+        borderRadius: BorderRadius.circular(100),
       ),
-        child: ImageIcon(AssetImage(path))
+      child: ImageIcon(AssetImage(path)),
     );
   }
 }

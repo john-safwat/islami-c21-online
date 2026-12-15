@@ -30,7 +30,7 @@ class _HadethTabState extends State<HadethTab> {
       String content = lines.sublist(1).join(" ");
       ahadeth.add(Hadeth(title, content));
     }
-    setState(() {});
+    if (mounted) setState(() {});
   }
 
   @override

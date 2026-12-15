@@ -24,6 +24,12 @@ class _QuranTabState extends State<QuranTab> {
   }
 
   @override
+  void dispose() {
+    searchController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return CustomScrollView(
       slivers: [
@@ -72,12 +78,13 @@ class _QuranTabState extends State<QuranTab> {
       mostRecentIds.remove(suraId);
     }
     await preferences.setStringList("mostRecent", [suraId, ...mostRecentIds]);
-    _getMostRecentList();
+    if (mounted) _getMostRecentList();
   }
 
   Future<void> _getMostRecentList() async {
     SharedPreferences preferences = await SharedPreferences.getInstance();
     List<String> mostRecentIds = preferences.getStringList("mostRecent") ?? [];
+    if (!mounted) return;
     mostRecentList = [];
     for (var index in mostRecentIds) {
       mostRecentList.add(surasList[int.parse(index)]);
